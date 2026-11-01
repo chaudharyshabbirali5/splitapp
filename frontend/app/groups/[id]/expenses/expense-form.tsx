@@ -408,8 +408,16 @@ export function ExpenseForm({
 
             return (
               <li key={m.id}>
-                <label className="ledger-row cursor-pointer">
-                  <span className="flex min-w-0 items-center gap-3">
+                {/* flex-wrap is the backstop, not the mechanism: at 390px in
+                    custom mode the row's demands can exceed the 322px available
+                    (checkbox 16 + avatar 28 + three gaps 36 + row gap 12 +
+                    amount cell 108 leaves 122px for a name that may also carry
+                    two non-shrinking chips). The amount cell is made shrinkable
+                    below, which is what normally resolves it; wrapping catches
+                    the extreme case rather than letting the row push past the
+                    edge. */}
+                <label className="ledger-row flex-wrap cursor-pointer">
+                  <span className="flex min-w-0 flex-1 items-center gap-3">
                     <input
                       type="checkbox"
                       name="participants"
@@ -420,25 +428,47 @@ export function ExpenseForm({
                     />
                     <span
                       title={m.display_name}
-                      className={`avatar size-7 text-[0.65rem] ${
+                      className={`avatar size-7 shrink-0 text-[0.65rem] ${
                         m.isPlaceholder ? 'avatar-placeholder' : tintFor(m.display_name)
                       }`}
                     >
                       {m.display_name.trim().charAt(0).toUpperCase() || '?'}
                     </span>
-                    <span className="min-w-0 truncate text-sm">
-                      {m.display_name}
-                      {m.isPlaceholder && (
-                        <span className="ml-2 text-xs text-ink-faint">not joined yet</span>
+                    {/* The name and its markers stack when there is no room for
+                        them side by side. min-w-0 on both the column and the
+                        name is what lets truncate actually engage — without it
+                        the text sets its own min-content width and nothing
+                        shrinks. */}
+                    <span className="flex min-w-0 flex-col gap-0.5">
+                      <span className="min-w-0 truncate text-sm">{m.display_name}</span>
+                      {(m.isPlaceholder || zeroShare) && (
+                        <span className="flex min-w-0 flex-wrap items-center gap-1.5">
+                          {m.isPlaceholder && (
+                            <span className="text-xs text-ink-faint">not joined yet</span>
+                          )}
+                          {zeroShare && <span className="chip chip-quiet">no share</span>}
+                        </span>
                       )}
-                      {zeroShare && <span className="chip chip-quiet ml-2">no share</span>}
                     </span>
                   </span>
 
+                  {/* .amount-cell ships as `flex:0 0 auto; width:108px` -- it can
+                      neither shrink nor wrap, which is what pushed this row past
+                      the viewport. The utilities below relax it to a shrinkable
+                      108px with a 72px floor (still enough for the rupee mark
+                      plus seven tabular digits).
+
+                      Done with utilities rather than by editing the class:
+                      .amount-cell and .ledger-row are in @layer components and
+                      are shared by every ledger in the app, so changing them
+                      risks screens this task does not cover. Tailwind emits
+                      utilities in @layer utilities, which cascades after
+                      components, so these win here and nowhere else.
+                      globals.css is untouched. */}
                   {mode === 'custom' ? (
                     isChecked ? (
                       <span
-                        className="amount-cell"
+                        className="amount-cell w-[108px] min-w-[72px] shrink basis-[108px]"
                         data-invalid={invalid ? '' : undefined}
                         data-quiet={zeroShare ? '' : undefined}
                       >
