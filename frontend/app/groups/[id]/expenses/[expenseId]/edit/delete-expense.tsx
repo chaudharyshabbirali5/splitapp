@@ -49,9 +49,30 @@ export type DeleteSummary = {
 export function DeleteExpense({
   action,
   summary,
+  scopeLabel = 'the group',
+  canRestore = true,
 }: {
   action: () => Promise<void>;
   summary: DeleteSummary;
+  /**
+   * What the expense is being removed FROM, in the confirm copy. Optional and
+   * defaults to 'the group', so every existing Groups caller renders exactly the
+   * sentence it rendered before. A friend tab passes 'this tab' — "removes X from
+   * the group" is simply untrue there, and the one place that wording appears is
+   * the sentence a user reads while deciding to delete.
+   */
+  scopeLabel?: string;
+  /**
+   * Whether to promise that an admin can restore this later. Defaults to true so
+   * Groups copy is byte-identical.
+   *
+   * A friend tab passes false: there is no restore UI anywhere in the app, and a
+   * friend tab has no visible admin, so the sentence promised a recovery route
+   * that does not exist. The delete is still a soft delete — the row survives and
+   * is recoverable from the database — but the UI must not claim a capability the
+   * user cannot reach.
+   */
+  canRestore?: boolean;
 }) {
   const [open, setOpen] = useState(false);
 
@@ -130,8 +151,8 @@ export function DeleteExpense({
             {/* Soft delete: the row is kept and can be restored. Saying otherwise
                 would be a lie about someone's money history. */}
             <p className="notice-error mt-4">
-              This removes {summary.amountLabel} from the group and from all balances. An
-              admin can restore it later.
+              This removes {summary.amountLabel} from {scopeLabel} and from all balances.
+              {canRestore && ' An admin can restore it later.'}
             </p>
 
             <form action={action} className="mt-4 flex flex-col gap-2">

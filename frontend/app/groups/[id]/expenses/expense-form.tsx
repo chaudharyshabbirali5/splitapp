@@ -289,6 +289,7 @@ export function ExpenseForm({
             name="amount"
             required
             autoFocus
+            autoComplete="off"
             inputMode="decimal"
             value={amountText}
             onChange={(e) => setAmountText(e.target.value)}

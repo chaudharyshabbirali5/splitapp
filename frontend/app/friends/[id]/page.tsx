@@ -204,7 +204,14 @@ export default async function FriendDetailPage({
                 const payerName = paidByMe ? 'You' : tab.name;
                 const share = myShare.get(e.id);
                 return (
-                  <li key={e.id} className="ledger-row">
+                  <li key={e.id}>
+                    {/* Tappable, the way the Groups ledger wraps its rows. The
+                        row's own visuals are unchanged — ledger-row still owns
+                        the layout, ledger-link only adds the hover tint. */}
+                    <Link
+                      href={`/friends/${id}/expenses/${e.id}`}
+                      className="ledger-row ledger-link"
+                    >
                     <span className="flex min-w-0 items-center gap-3">
                       <span
                         aria-hidden="true"
@@ -242,6 +249,7 @@ export default async function FriendDetailPage({
                         </span>
                       )}
                     </span>
+                    </Link>
                   </li>
                 );
               })}
