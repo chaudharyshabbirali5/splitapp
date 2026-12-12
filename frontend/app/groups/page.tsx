@@ -155,7 +155,7 @@ export default async function GroupsPage() {
         <div className="min-w-0">
           <h1 className="page-title">Your groups</h1>
           <p className="mt-1 text-sm text-ink-soft">
-            {count} active &middot; balances update when a payment is confirmed
+            {count} active · balances update when a payment is confirmed
           </p>
         </div>
 

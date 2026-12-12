@@ -152,7 +152,7 @@ export function CashSettleRow({
                 reserved for owed money. */}
             <p className="card card-brand mt-3 text-sm">
               {payeeName} is not on SplitApp, so {payeeName} can never tap
-              &ldquo;Confirm received&rdquo;. You confirm this one on their behalf — only
+              “Confirm received”. You confirm this one on their behalf — only
               after the cash has actually changed hands.
             </p>
 

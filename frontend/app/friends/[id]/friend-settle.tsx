@@ -105,7 +105,7 @@ export function FriendSettle({
         </button>
         <p className="hint">
           Only {counterpartyName} can record this payment, so there is nothing for you
-          to settle here. Reminders aren&rsquo;t built yet &mdash; for now, ask them
+          to settle here. Reminders aren’t built yet — for now, ask them
           the usual way.
         </p>
       </div>
@@ -121,9 +121,9 @@ export function FriendSettle({
           Settle up with UPI
         </button>
         <p className="hint">
-          Paying {counterpartyName} through UPI isn&rsquo;t wired into this screen yet.
-          Cash settle-up is only for people who aren&rsquo;t on SplitApp, because they
-          can&rsquo;t confirm a payment themselves.
+          Paying {counterpartyName} through UPI isn’t wired into this screen yet.
+          Cash settle-up is only for people who aren’t on SplitApp, because they
+          can’t confirm a payment themselves.
         </p>
       </div>
     );
@@ -140,7 +140,7 @@ export function FriendSettle({
         Mark settled (cash)
       </button>
       <p className="hint">
-        {counterpartyName} isn&rsquo;t on SplitApp, so there&rsquo;s no UPI link and no
+        {counterpartyName} isn’t on SplitApp, so there’s no UPI link and no
         confirmation from them. You record this one yourself.
       </p>
 
@@ -182,8 +182,8 @@ export function FriendSettle({
             {/* Brand-tinted, deliberately not the error tone: nothing is wrong
                 here, and red stays reserved for owed money. */}
             <p className="card card-brand mt-3 text-sm">
-              {counterpartyName} is not on SplitApp and can never tap &ldquo;Confirm
-              received&rdquo;. You record this on their behalf &mdash; only after the cash
+              {counterpartyName} is not on SplitApp and can never tap “Confirm
+              received”. You record this on their behalf — only after the cash
               has actually changed hands.
             </p>
 

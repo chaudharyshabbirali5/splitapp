@@ -552,7 +552,7 @@ export function ExpenseForm({
             {diff !== null && diff < 0n ? (
               <p className="notice-error" role="alert">
                 The shares are {formatPaise(overBy)} more than the expense. Reduce
-                someone&rsquo;s share, or raise the amount to {formatPaise(allocated)}.
+                someone’s share, or raise the amount to {formatPaise(allocated)}.
               </p>
             ) : (
               <p className="hint">
